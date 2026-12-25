@@ -1,0 +1,534 @@
+
+:root {
+    --azul: #78A9D4;
+    --azul-medio: #91B9DC;
+    --azul-escuro: #416D96;
+    --azul-fundo: #EAF3FA;
+    --branco: #FFFFFF;
+    --texto: #405B73;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+    background: var(--azul-fundo);
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ABERTURA */
+
+.abertura {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding:
+        max(30px, env(safe-area-inset-top))
+        25px
+        max(30px, env(safe-area-inset-bottom));
+
+    text-align: center;
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            #B5D0E8,
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #91B9DC,
+            #78A9D4,
+            #527FA8
+        );
+
+    transition: opacity .9s ease, visibility .9s ease;
+}
+
+.abertura.saindo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.abertura-conteudo {
+    width: 100%;
+    max-width: 360px;
+    animation: surgir 1.2s ease;
+}
+
+.estrela {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 30px;
+}
+
+.pequeno-texto {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.abertura h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 12vw, 62px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.descricao-abertura {
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 290px;
+    margin: auto;
+}
+
+.botao-abrir {
+    margin-top: 38px;
+    padding: 17px 27px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: white;
+    color: var(--azul-escuro);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: transform .3s;
+}
+
+.botao-abrir:active {
+    transform: scale(.95);
+}
+
+.assinatura-abertura {
+    display: block;
+    margin-top: 40px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    opacity: .8;
+}
+
+/* CONTEÚDO */
+
+.conteudo {
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.conteudo.oculto {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* CAPA */
+
+.hero {
+    min-height: 90svh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        max(40px, env(safe-area-inset-top))
+        25px
+        40px;
+
+    text-align: center;
+    color: white;
+
+    background:
+        linear-gradient(
+            160deg,
+            #91B9DC,
+            #78A9D4 55%,
+            #527FA8
+        );
+}
+
+.hero-conteudo {
+    max-width: 360px;
+    position: relative;
+    z-index: 1;
+}
+
+.mini-title {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 10vw, 54px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.botao-rolar {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 25px;
+
+    background: white;
+    color: var(--azul-escuro);
+
+    border-radius: 50px;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* INTRODUÇÃO */
+
+.introducao {
+    padding: 90px 28px 65px;
+    text-align: center;
+}
+
+.coracao {
+    color: var(--azul);
+    font-size: 38px;
+}
+
+.etiqueta {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--azul);
+    margin-top: 20px;
+}
+
+.introducao h2,
+.titulo-secao h2,
+.mensagem-final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--azul-escuro);
+    line-height: 1.35;
+    margin: 17px 0;
+}
+
+.introducao > p:last-child {
+    max-width: 340px;
+    margin: auto;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* POEMAS */
+
+.poemas {
+    padding: 35px 20px 85px;
+}
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo-secao > span {
+    font-size: 30px;
+    color: var(--azul);
+}
+
+.titulo-secao p {
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 300px;
+    margin: auto;
+}
+
+.cartao-poema {
+    background: white;
+    padding: 30px 23px;
+    margin-bottom: 22px;
+
+    border-radius: 18px;
+    border-left: 3px solid var(--azul);
+
+    box-shadow: 0 8px 28px #416D9610;
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.numero {
+    color: var(--azul);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.cartao-poema h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--azul-escuro);
+    font-size: 23px;
+    font-weight: 500;
+    margin: 18px 0;
+}
+
+.cartao-poema p {
+    font-size: 13px;
+    line-height: 2.1;
+    color: var(--texto);
+}
+
+/* MÚSICA */
+
+.musica {
+    background:
+        linear-gradient(
+            145deg,
+            #78A9D4,
+            #527FA8
+        );
+
+    padding: 75px 24px;
+    color: white;
+    text-align: center;
+}
+
+.etiqueta-musica {
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.musica h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 500;
+    margin-top: 22px;
+}
+
+.artista {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.disco {
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+
+    margin: 35px auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle,
+            #FFFFFF 0 9%,
+            #B5D0E8 10% 18%,
+            #416D96 19% 100%
+        );
+
+    box-shadow: 0 10px 30px #263E552A;
+
+    animation: girar 10s linear infinite;
+    animation-play-state: paused;
+}
+
+.disco span {
+    color: white;
+    font-size: 25px;
+}
+
+.musica.tocando .disco {
+    animation-play-state: running;
+}
+
+.mensagem-musica {
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 310px;
+    margin: 0 auto 28px;
+}
+
+.musica audio {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: 48px;
+    margin: auto;
+}
+
+.musica small {
+    display: block;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* MENSAGEM FINAL */
+
+.mensagem-final {
+    padding: 90px 28px;
+    text-align: center;
+}
+
+.estrela-final {
+    color: var(--azul);
+    font-size: 38px;
+}
+
+.mensagem-final h2 {
+    margin-top: 20px;
+}
+
+.texto-final {
+    max-width: 340px;
+    margin: 25px auto;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.linha {
+    width: 55px;
+    height: 1px;
+    background: var(--azul);
+    margin: 35px auto;
+}
+
+.mensagem-final h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--azul-escuro);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.assinatura {
+    font-size: 11px;
+    margin-top: 13px;
+    line-height: 1.7;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #D8E8F5;
+    padding: 25px 20px;
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
+    text-align: center;
+}
+
+footer span {
+    color: var(--azul-escuro);
+    font-size: 23px;
+}
+
+footer p {
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* ANIMAÇÕES */
+
+.escondido {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.aparecer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes girar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TELAS PEQUENAS */
+
+@media (max-width: 360px) {
+
+    .cartao-poema {
+        padding: 25px 18px;
+    }
+
+    .cartao-poema p {
+        font-size: 12px;
+    }
+
+    .cartao-poema h3 {
+        font-size: 21px;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .escondido {
+        opacity: 1;
+        transform: none;
+    }
+
+}
